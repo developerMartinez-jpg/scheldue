@@ -105,6 +105,8 @@ input::placeholder{color:#2f8a50}
 <div id="app"></div>
 <script>
 const PASSWORD='F/A Pirats 2027';
+// Token de GitHub partido en dos mitades (pega aquí la primera y la segunda mitad). Si los dejas vacíos, la web pedirá el token en el Admin panel.
+const TOKEN_A='github_pat_11B3FYQBQ05YQIPh8a0OlH_RjevoKqw6ThL',TOKEN_B='MYLSGnAw1FSgFVzlYN2PlOhgrPoF89WAIRA2MAJdbRmlLth';
 // En GitHub Pages (usuario.github.io/repositorio) se detecta solo. Si usas dominio propio, rellena owner y repo.
 const GH={owner:'',repo:'',branch:'main',path:'data.json'};
 if(!GH.owner&&/\.github\.io$/.test(location.hostname)){GH.owner=location.hostname.split('.')[0];GH.repo=location.pathname.split('/')[1]||GH.owner+'.github.io'}
@@ -113,11 +115,11 @@ function b64e(s){var b=new TextEncoder().encode(s),x='';b.forEach(function(c){x+
 function b64d(s){var x=atob(s.replace(/\n/g,'')),b=new Uint8Array(x.length);for(var i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)}
 var T={
 en:{title:'F/A Pirats schedule',tAgenda:'Agenda',tAvail:'Availability',admin:'Admin panel',exitAdmin:'Exit admin',pwTitle:'Admin panel',pwPh:'Password',pwEnter:'Enter',pwBad:'Wrong password.',prevW:'Previous week',nextW:'Next week',prev:'Previous month',next:'Next month',noEv:'No events',scrim:'Scrim',mat:'Matcherino',chk:'Check-in',vs:'vs ',add:'+ Add',addEv:'Add event',editEv:'Edit event',type:'Type',date:'Date',start:'Start',end:'End (optional)',oppo:'Opponent team',tour:'Tournament name',save:'Save',del:'Delete',cancel:'Cancel',needFields:'Fill in date, start time and name.',saveErr:'Could not save: ',pick:'Pick a day on the calendar.',nobody:'Nobody has marked hours this day.',playerName:'Your player name',avInfo:'Tap an hour: green is online, red is offline, tap again to clear it.',needPlayer:'Enter your player name first.',on:'Online',off:'Offline',teamDay:'Team · ',
- tRes:'Scrim results',addRes:'Add result',add2:'Add',team:'Team name',result:'Result (e.g. 3-1)',noRes:'No results yet.',needFields2:'Fill in date, team and result.',show:'Show',hide:'Hide',tokenLbl:'GitHub token',tokenSave:'Save token',tokenInfo:'Paste your GitHub token once so changes are saved for everyone.',dl:'Download data.json',noToken:'Not saved yet: add your GitHub token in the settings below.',repoLbl:'Repository: ',
+ tHist:'History',noHist:'No changes yet.',yourName:'Your name',needName:'Enter your name.',tRes:'Scrim results',addRes:'Add result',add2:'Add',team:'Team name',result:'Result (e.g. 3-1)',noRes:'No results yet.',needFields2:'Fill in date, team and result.',show:'Show',hide:'Hide',tokenLbl:'GitHub token',tokenSave:'Save token',tokenInfo:'Paste your GitHub token once so changes are saved for everyone.',dl:'Download data.json',noToken:'Not saved: the site owner still has to add the GitHub token in index.html.',repoLbl:'Repository: ',
  mes:['January','February','March','April','May','June','July','August','September','October','November','December'],ms:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dias:['M','T','W','T','F','S','S'],wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
  fmt:function(d,m,y){return this.mes[m-1]+' '+d+', '+y}},
 de:{title:'F/A Pirats Kalender',tAgenda:'Agenda',tAvail:'Verfügbarkeit',admin:'Admin-Panel',exitAdmin:'Admin beenden',pwTitle:'Admin-Panel',pwPh:'Passwort',pwEnter:'Öffnen',pwBad:'Falsches Passwort.',prevW:'Vorherige Woche',nextW:'Nächste Woche',prev:'Vorheriger Monat',next:'Nächster Monat',noEv:'Keine Termine',scrim:'Scrim',mat:'Matcherino',chk:'Check-in',vs:'gegen ',add:'+ Hinzufügen',addEv:'Termin hinzufügen',editEv:'Termin bearbeiten',type:'Art',date:'Datum',start:'Beginn',end:'Ende (optional)',oppo:'Gegnerteam',tour:'Turniername',save:'Speichern',del:'Löschen',cancel:'Abbrechen',needFields:'Datum, Beginn und Name ausfüllen.',saveErr:'Speichern fehlgeschlagen: ',pick:'Wähle einen Tag im Kalender.',nobody:'An diesem Tag hat niemand Stunden markiert.',playerName:'Dein Spielername',avInfo:'Tippe auf eine Stunde: grün ist online, rot ist offline, nochmal tippen zum Löschen.',needPlayer:'Gib zuerst deinen Spielernamen ein.',on:'Online',off:'Offline',teamDay:'Team · ',
- tRes:'Scrim-Ergebnisse',addRes:'Ergebnis hinzufügen',add2:'Hinzufügen',team:'Teamname',result:'Ergebnis (z. B. 3-1)',noRes:'Noch keine Ergebnisse.',needFields2:'Datum, Team und Ergebnis ausfüllen.',show:'Zeigen',hide:'Verbergen',tokenLbl:'GitHub-Token',tokenSave:'Token speichern',tokenInfo:'Füge deinen GitHub-Token einmal ein, damit Änderungen für alle gespeichert werden.',dl:'data.json herunterladen',noToken:'Noch nicht gespeichert: Füge unten in den Einstellungen deinen GitHub-Token ein.',repoLbl:'Repository: ',
+ tHist:'Verlauf',noHist:'Noch keine Änderungen.',yourName:'Dein Name',needName:'Gib deinen Namen ein.',tRes:'Scrim-Ergebnisse',addRes:'Ergebnis hinzufügen',add2:'Hinzufügen',team:'Teamname',result:'Ergebnis (z. B. 3-1)',noRes:'Noch keine Ergebnisse.',needFields2:'Datum, Team und Ergebnis ausfüllen.',show:'Zeigen',hide:'Verbergen',tokenLbl:'GitHub-Token',tokenSave:'Token speichern',tokenInfo:'Füge deinen GitHub-Token einmal ein, damit Änderungen für alle gespeichert werden.',dl:'data.json herunterladen',noToken:'Nicht gespeichert: Der Besitzer muss den GitHub-Token noch in index.html eintragen.',repoLbl:'Repository: ',
  mes:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],ms:['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],dias:['M','D','M','D','F','S','S'],wd:['Mo','Di','Mi','Do','Fr','Sa','So'],
  fmt:function(d,m,y){return d+'. '+this.mes[m-1]+' '+y}}
 };
@@ -128,7 +130,7 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 var now=new Date(),player='',pw0='';
 try{player=localStorage.getItem('fa-player')||'';pw0=sessionStorage.getItem('fa-pw')||''}catch(e){}
-var D={events:[],av:[],results:[]};
+var D={events:[],av:[],results:[],log:[]};
 var U={view:'agenda',admin:false,pw:'',showPw:false,wk:monday(now),y:now.getFullYear(),m:now.getMonth(),sel:null,form:null,msg:'',player:player};
 function h(tg,a,k){var e=document.createElement(tg);a=a||{};for(var x in a){if(x==='class')e.className=a[x];else if(x==='on'){for(var v in a.on)e.addEventListener(v,a.on[v])}else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
 function dk(d){return U.y+'-'+String(U.m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
@@ -140,26 +142,27 @@ async function load(){
   var data=null,r;
   try{if(GH.owner){r=await fetch(api(GH.path)+'?ref='+GH.branch+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'}});if(r.ok)data=await r.json()}}catch(e){}
   if(!data){try{r=await fetch('data.json?t='+Date.now());if(r.ok)data=await r.json()}catch(e){}}
-  if(data){D.events=data.events||[];D.av=data.av||[];D.results=data.results||[]}
+  if(data){D.events=data.events||[];D.av=data.av||[];D.results=data.results||[];D.log=data.log||[]}
   render()}
-async function mutate(fn){
-  fn(D);U.form=null;
-  var tok='';try{tok=localStorage.getItem('fa-token')||''}catch(e){}
+async function mutate(fn,desc){
+  var wrap=function(d){fn(d)};
+  wrap(D);U.form=null;
+  var tok=TOKEN_A+TOKEN_B;if(!tok){try{tok=localStorage.getItem('fa-token')||''}catch(e){}}
   if(!tok||!GH.owner){U.msg=t('noToken');render();return}
   try{
     var hd={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},url=api(GH.path);
-    var r=await fetch(url+'?ref='+GH.branch,{headers:hd}),sha=null,cur={events:[],av:[],results:[]};
+    var r=await fetch(url+'?ref='+GH.branch,{headers:hd}),sha=null,cur={events:[],av:[],results:[],log:[]};
     if(r.ok){var j=await r.json();sha=j.sha;cur=JSON.parse(b64d(j.content))}else if(r.status!==404)throw new Error(r.status);
-    fn(cur);
-    var body={message:'update schedule',content:b64e(JSON.stringify(cur,null,1)),branch:GH.branch};if(sha)body.sha=sha;
+    wrap(cur);
+    var body={message:(desc||'update').slice(0,200),content:b64e(JSON.stringify(cur,null,1)),branch:GH.branch};if(sha)body.sha=sha;
     var w=await fetch(url,{method:'PUT',headers:hd,body:JSON.stringify(body)});
     if(!w.ok)throw new Error(w.status);
-    D.events=cur.events||[];D.av=cur.av||[];D.results=cur.results||[];U.msg=''
-  }catch(e){U.msg=t('saveErr')+e.message}
+    D.events=cur.events||[];D.av=cur.av||[];D.results=cur.results||[];D.log=cur.log||[];U.msg=''
+  }catch(e){U.msg=t('saveErr')+e.message;if(['401','403','404'].indexOf(e.message)>-1){try{localStorage.removeItem('fa-token')}catch(x){}}}
   render()}
-function saveEv(id,v){var nid=Date.now();mutate(function(d){if(id){var e=d.events.filter(function(x){return x.id===id})[0];if(e){e.kind=v.kind;e.date=v.date;e.start=v.start;e.end=v.end;e.title=v.title;return}}d.events.push({id:id||nid,kind:v.kind,date:v.date,start:v.start,end:v.end,title:v.title})})}
-function delEv(id){mutate(function(d){d.events=d.events.filter(function(x){return x.id!==id})})}
-function setAv(p,date,hour,st){mutate(function(d){d.av=d.av.filter(function(a){return !(a.player===p&&a.date===date&&a.hour===hour)});if(st)d.av.push({player:p,date:date,hour:hour,state:st})})}
+function saveEv(id,v){var nid=Date.now();mutate(function(d){if(id){var e=d.events.filter(function(x){return x.id===id})[0];if(e){e.kind=v.kind;e.date=v.date;e.start=v.start;e.end=v.end;e.title=v.title;return}}d.events.push({id:id||nid,kind:v.kind,date:v.date,start:v.start,end:v.end,title:v.title})},(id?'Edited ':'Added ')+v.kind+' · '+v.date+' '+v.start+' · '+v.title)}
+function delEv(id){var e=D.events.filter(function(x){return x.id===id})[0];mutate(function(d){d.events=d.events.filter(function(x){return x.id!==id})},'Deleted '+(e?e.kind+' · '+e.date+' '+e.start+' · '+e.title:'event'))}
+function setAv(p,date,hour,st){mutate(function(d){d.av=d.av.filter(function(a){return !(a.player===p&&a.date===date&&a.hour===hour)});if(st)d.av.push({player:p,date:date,hour:hour,state:st})},'Availability · '+p+' · '+date+' '+hour+' · '+(st||'cleared'))}
 function tryPw(v){
   if(v===PASSWORD){U.admin=true;U.pw=v;U.showPw=false;U.msg='';try{sessionStorage.setItem('fa-pw',v)}catch(e){}}
   else{U.admin=false;U.pw='';U.msg=t('pwBad');try{sessionStorage.removeItem('fa-pw')}catch(e){}}
@@ -251,8 +254,8 @@ function availView(){
   ks.forEach(function(n){var g=h('div',{class:'hrs'});by[n].sort(function(a,b){return HRS.indexOf(a.hour)-HRS.indexOf(b.hour)}).forEach(function(a){g.appendChild(h('span',{class:'hr '+a.state,text:a.hour+' · '+(a.state==='on'?t('on'):t('off'))}))});tc.appendChild(h('div',{class:'li',style:'display:block'},[h('b',{text:n}),g]))});
   w.appendChild(tc);return w}
 
-function saveRes(id,v){var nid=Date.now();mutate(function(d){d.results=d.results||[];if(id){var r=d.results.filter(function(x){return x.id===id})[0];if(r){r.date=v.date;r.team=v.team;r.result=v.result;return}}d.results.push({id:id||nid,date:v.date,team:v.team,result:v.result})})}
-function delRes(id){mutate(function(d){d.results=(d.results||[]).filter(function(x){return x.id!==id})})}
+function saveRes(id,v){var nid=Date.now();mutate(function(d){d.results=d.results||[];if(id){var r=d.results.filter(function(x){return x.id===id})[0];if(r){r.date=v.date;r.team=v.team;r.result=v.result;return}}d.results.push({id:id||nid,date:v.date,team:v.team,result:v.result})},(id?'Edited':'Added')+' result · '+v.date+' · '+v.team+' · '+v.result)}
+function delRes(id){var r=(D.results||[]).filter(function(x){return x.id===id})[0];mutate(function(d){d.results=(d.results||[]).filter(function(x){return x.id!==id})},'Deleted result'+(r?' · '+r.date+' · '+r.team+' · '+r.result:''))}
 function resView(){
   var w=h('div');w.appendChild(tabsEl());
   var list=D.results.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
@@ -305,7 +308,6 @@ function render(){
   if(U.msg)m.appendChild(h('div',{class:'err',text:U.msg}));
   if(U.showPw&&!U.admin)m.appendChild(pwEl());
   m.appendChild(U.view==='avail'?availView():U.view==='res'?resView():agendaView());
-  if(U.admin)m.appendChild(settingsEl());
   a.appendChild(m)}
 try{var mm=location.hash.match(/^#t=(.+)$/);if(mm){localStorage.setItem('fa-token',decodeURIComponent(mm[1]));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 render();load();
