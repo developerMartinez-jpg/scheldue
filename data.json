@@ -1,12 +1,5 @@
 {
  "events": [],
- "av": [
-  {
-   "player": "huss",
-   "date": "2026-12-10",
-   "hour": "15:00",
-   "state": "off"
-  }
- ],
+ "av": [],
  "results": []
 }
