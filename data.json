@@ -10,12 +10,6 @@
   {
    "player": "Test",
    "date": "2026-12-22",
-   "hour": "15:00",
-   "state": "off"
-  },
-  {
-   "player": "Test",
-   "date": "2026-12-22",
    "hour": "18:00",
    "state": "off"
   },
