@@ -1,14 +1,5 @@
 {
- "events": [
-  {
-   "id": 1797896449598,
-   "kind": "checkin",
-   "date": "2026-12-23",
-   "start": "18:00",
-   "end": "",
-   "title": "Fenris qual"
-  }
- ],
+ "events": [],
  "av": [
   {
    "player": "Test",
