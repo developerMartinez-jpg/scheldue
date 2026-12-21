@@ -22,13 +22,13 @@
   {
    "player": "Test",
    "date": "2026-12-22",
-   "hour": "16:00",
+   "hour": "17:00",
    "state": "on"
   },
   {
    "player": "Test",
    "date": "2026-12-22",
-   "hour": "17:00",
+   "hour": "16:00",
    "state": "on"
   }
  ],
