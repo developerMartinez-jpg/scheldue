@@ -318,6 +318,12 @@
    "date": "2027-01-01",
    "hour": "18:00",
    "state": "on"
+  },
+  {
+   "player": "DaNi",
+   "date": "2027-01-01",
+   "hour": "19:00",
+   "state": "on"
   }
  ],
  "results": [
