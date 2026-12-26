@@ -696,6 +696,12 @@
    "date": "2026-12-30",
    "hour": "21:00",
    "state": "on"
+  },
+  {
+   "player": "Jungle",
+   "date": "2026-12-30",
+   "hour": "22:00",
+   "state": "on"
   }
  ],
  "results": [
