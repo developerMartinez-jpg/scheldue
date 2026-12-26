@@ -708,6 +708,12 @@
    "date": "2026-12-30",
    "hour": "23:00",
    "state": "on"
+  },
+  {
+   "player": "Jungle",
+   "date": "2026-12-31",
+   "hour": "12:00",
+   "state": "on"
   }
  ],
  "results": [
