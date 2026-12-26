@@ -846,6 +846,12 @@
    "date": "2027-01-01",
    "hour": "22:00",
    "state": "on"
+  },
+  {
+   "player": "Jungle",
+   "date": "2027-01-01",
+   "hour": "23:00",
+   "state": "on"
   }
  ],
  "results": [
