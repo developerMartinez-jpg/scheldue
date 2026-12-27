@@ -1413,6 +1413,12 @@
    "date": "2027-01-03",
    "hour": "22:00",
    "state": "on"
+  },
+  {
+   "player": "Alexone",
+   "date": "2027-01-03",
+   "hour": "23:00",
+   "state": "on"
   }
  ],
  "results": [
