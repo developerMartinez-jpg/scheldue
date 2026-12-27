@@ -1473,6 +1473,12 @@
    "date": "2026-12-29",
    "hour": "13:00",
    "state": "off"
+  },
+  {
+   "player": "Alexone",
+   "date": "2026-12-29",
+   "hour": "15:00",
+   "state": "on"
   }
  ],
  "results": [
