@@ -1227,6 +1227,12 @@
    "date": "2027-01-01",
    "hour": "15:00",
    "state": "on"
+  },
+  {
+   "player": "Alexone",
+   "date": "2027-01-01",
+   "hour": "16:00",
+   "state": "on"
   }
  ],
  "results": [
